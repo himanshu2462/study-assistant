@@ -48,6 +48,30 @@ def remove_completed_note():
     # tasks.clear()           /** 1st method **/
     # tasks.extend(temp)
 
+
+def delete_note(title):
+    b=False
+    global notes
+    temp=[]
+    for note in notes:
+        if note["title"]!=title:
+            temp.append(note)
+
+        else:
+            b=True
+
+
+    
+    notes=temp            
+    update_notes()
+
+    if b==False:
+        print("No such notes left to delete")
+    
+    update_notes()
+
+
+
 def note_show():
     for number,note in enumerate(notes,start=1):
         print ("Notes No.: ",number)
@@ -65,7 +89,8 @@ while(True):
     print("2. Mark notes as completed studied")
     print("3. Remove studied notes")
     print("4. Show notes with title")
-    print("5. Exit")
+    print("5. Delete notes with title")
+    print("6. Exit")
 
     choice=input("Choose: ")
     if(choice=="1"):
@@ -83,7 +108,11 @@ while(True):
     elif(choice=="4"):
         note_show()
 
-    elif choice == "5":
+    elif(choice=="5"):
+        title=input("Enter notes title which had to be removed: ")
+        delete_note(title)
+
+    elif choice == "6":
         print("Bye!")
         break
 
