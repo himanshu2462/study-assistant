@@ -3,6 +3,7 @@
 A simple Python app to save and manage my study notes.
 
 ## What it does
+- Add a note with a title and content
 - Mark a note as studied
 - Remove studied notes
 - Show all notes
