@@ -1,123 +1,126 @@
 import json
-notes = []
 
-def load_notes():
+notes = []                      # the box: will hold Note objects
+
+
+class Note:                     # one card   i.e: Class
+    def __init__(self, title, content, studied=False):
+        self.title = title
+        self.content = content
+        self.studied = studied  # default False, but loading can pass True
+
+    def mark_studied(self):
+        self.studied = True
+
+    def show(self):
+        print("title:", self.title)
+        print("content:", self.content)
+        print("studied:", self.studied)
+
+
+# Outside of the Class
+
+def update_notes():             # save: object -> dictionary -> file
+    data = [{"title": n.title, "content": n.content, "studied": n.studied}
+            for n in notes]
+    with open("notes.json", "w") as f:
+        json.dump(data, f)
+
+
+def load_notes():               # load: file -> dictionary -> object
     global notes
     try:
         with open("notes.json", "r") as f:
-            notes=(json.load(f))
-
+            data = json.load(f)
+        notes = []
+        for d in data:
+            notes.append(Note(d["title"], d["content"], d["studied"]))
     except FileNotFoundError:
-        pass 
+        pass
 
 
-def update_notes():
-     
-    with open("notes.json", "w") as f:
-        json.dump(notes,f)
-
-
-
-def note_add(title,content):
-    notes.append({"title":title,"content":content,"studied":False})
+def note_add(title, content):
+    notes.append(Note(title, content))
     update_notes()
-    
 
-def mark_note_as_completed(title):
-    b=False
+
+def find_note(title):           # returns the card, or None if not found 
     for note in notes:
-        if note["title"]==title:
-            note["studied"]=True
-            b=True
-
-    if b==False:
-        print("No such notes left")
-
-    update_notes()
+        if note.title == title:
+            return note
+    return None
 
 
-def remove_completed_note():
-    global notes
-    temp=[]
-    for note in notes:
-            if note["studied"]==False:
-                temp.append(note)
-    notes=temp            #2nd method
-    update_notes()
-    
-    # tasks.clear()           /** 1st method **/
-    # tasks.extend(temp)
+def show_full_notes():
+    for number, note in enumerate(notes, start=1):
+        print("Number:", number)
+        note.show()
+        print()
 
 
 def delete_note(title):
-    b=False
     global notes
-    temp=[]
+    found = False
+    temp = []
     for note in notes:
-        if note["title"]!=title:
+        if note.title != title:
             temp.append(note)
-
         else:
-            b=True
-
-
-    
-    notes=temp            
+            found = True
+    notes = temp
+    if not found:
+        print("No such note")
     update_notes()
-
-    if b==False:
-        print("No such notes left to delete")
-    
-    update_notes()
-
-
-
-def note_show():
-    for number,note in enumerate(notes,start=1):
-        print ("Notes No.: ",number)
-        print("Title: ",note["title"])
-        print("Content: ",note["content"])
-        print("Studied: ",note["studied"])
-
 
 
 load_notes()
 
-while(True):
+while True:
     print("\n--- NOTES ---")
-    print("1. Add notes")
-    print("2. Mark notes as completed studied")
-    print("3. Remove studied notes")
-    print("4. Show notes with title")
-    print("5. Delete notes with title")
+    print("1. Add note")
+    print("2. Mark note as studied")
+    print("3. Show one note")
+    print("4. Delete note")
+    print("5. Show all notes")
     print("6. Exit")
 
-    choice=input("Choose: ")
-    if(choice=="1"):
-        title=input("Enter notes title: ")
-        content=input("Enter content of the notes: ")
-        note_add(title,content)
+    choice = input("Enter your choice: ")
 
-    elif(choice=="2"):
-        title=input("Enter notes which has been completed: ")
-        mark_note_as_completed(title)
+    if choice == "1":
+        title = input("Enter note title: ")
+        content = input("Enter note content: ")
+        note_add(title, content)
 
-    elif(choice=="3"):
-        remove_completed_note()
+    elif choice == "2":
+        title = input("Enter title that has been studied: ")
+        note = find_note(title)
+        if note is None:
+            print("No such note")
+        else:
+            note.mark_studied()
+            update_notes()
 
-    elif(choice=="4"):
-        note_show()
+    elif choice == "3":
+        title = input("Enter title you want to see: ")
+        note = find_note(title)
+        if note is None:
+            print("No such note")
+        else:
+            note.show()
 
-    elif(choice=="5"):
-        title=input("Enter notes title which had to be removed: ")
+    elif choice == "4":
+        title = input("Enter title you want to delete: ")
         delete_note(title)
+
+    elif choice == "5":
+        show_full_notes()
 
     elif choice == "6":
         print("Bye!")
         break
 
     else:
-        print("Invalid Choice")
+        print("Invalid choice")
 
 
 
