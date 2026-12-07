@@ -23,7 +23,7 @@ A simple Python app to save and manage my study notes.
 - Delete a note by title
 - Web app with FastAPI
 - Database instead of a JSON file
-- AI features: summarise notes, make quizzes, answer questions from my notes
+- AI features: summarises notes, make quizzes, answer questions from my notes
 
 ## Author
-Himanshu
+Himanshu 
