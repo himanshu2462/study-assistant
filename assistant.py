@@ -46,7 +46,7 @@ def note_add(title, content):
 
 def find_note(title):           # returns the card, or None if not found 
     for note in notes:
-        if note.title == title:
+        if note.title.lower() == title.lower():
             return note
     return None
 
@@ -105,7 +105,21 @@ while True:
     if choice == "1":
         title = input("Enter note title: ")
         content = input("Enter note content: ")
-        note_add(title, content)
+        title = title.strip()
+        content=content.strip()
+        if title=="" :
+            print("Enter proper title and then add again")
+            continue
+        if content=="" :
+            print("Enter proper content and then add again")
+            continue
+
+        if find_note(title) is not None:
+            print("Title already exists")
+
+        else:
+            note_add(title, content)
+            print("Note added")
 
     elif choice == "2":
         title = input("Enter title that has been studied: ")
