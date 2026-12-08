@@ -1,6 +1,7 @@
 import json
 
-notes = []                      # the box: will hold Note objects
+notes = []      # the box: will hold Note objects
+
 
 
 class Note:                     # one card   i.e: Class
@@ -74,6 +75,7 @@ def search_notes(word):
 
     if not found:
         print("No such Notes")
+        return found
 
 
 
@@ -99,64 +101,70 @@ def delete_note(title):
     update_notes()
 
 
-load_notes()
 
-while True:
-    print("\n--- NOTES ---")
-    print("1. Add note")
-    print("2. Mark note as studied")
-    print("3. Show one note")
-    print("4. Delete note")
-    print("5. Show all notes")
-    print("6. Exit")
-    print("7. To search notes with any words similar to your notes")
+def main():
+    
+    load_notes()
 
-    choice = input("Enter your choice: ")
+    while True:
+        print("\n--- NOTES ---")
+        print("1. Add note")
+        print("2. Mark note as studied")
+        print("3. Show one note")
+        print("4. Delete note")
+        print("5. Show all notes")
+        print("6. Exit")
+        print("7. To search notes with any words similar to your notes")
 
-    if choice == "1":
-        title = input("Enter note title: ")
-        content = input("Enter note content: ")
-        error = note_add(title, content)
-        if error:
-            print(error)
+        choice = input("Enter your choice: ")
+
+        if choice == "1":
+            title = input("Enter note title: ")
+            content = input("Enter note content: ")
+            error = note_add(title, content)
+            if error:
+                print(error)
+            else:
+                print("Note added")
+
+        elif choice == "2":
+            title = input("Enter title that has been studied: ")
+            note = find_note(title)
+            if note is None:
+                print("No such note")
+            else:
+                note.mark_studied()
+                update_notes()
+
+        elif choice == "3":
+            title = input("Enter title you want to see: ")
+            note = find_note(title)
+            if note is None:
+                print("No such note")
+            else:
+                note.show()
+
+        elif choice == "4":
+            title = input("Enter title you want to delete: ")
+            delete_note(title)
+
+        elif choice == "5":
+            show_full_notes()
+
+        elif choice == "6":
+            print("Bye!")
+            break
+
+        elif choice == "7":
+            word = input("Enter word to search: ")
+            search_notes(word)
+
         else:
-            print("Note added")
+            print("Invalid choice")
 
-    elif choice == "2":
-        title = input("Enter title that has been studied: ")
-        note = find_note(title)
-        if note is None:
-            print("No such note")
-        else:
-            note.mark_studied()
-            update_notes()
 
-    elif choice == "3":
-        title = input("Enter title you want to see: ")
-        note = find_note(title)
-        if note is None:
-            print("No such note")
-        else:
-            note.show()
-
-    elif choice == "4":
-        title = input("Enter title you want to delete: ")
-        delete_note(title)
-
-    elif choice == "5":
-        show_full_notes()
-
-    elif choice == "6":
-        print("Bye!")
-        break
-
-    elif choice == "7":
-        word = input("Enter word to search: ")
-        search_notes(word)
-
-    else:
-        print("Invalid choice")
-
+if __name__ == "__main__":
+    main()
 
 
 
