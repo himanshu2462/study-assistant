@@ -35,13 +35,24 @@ def load_notes():               # load: file -> dictionary -> object
         notes = []
         for d in data:
             notes.append(Note(d["title"], d["content"], d["studied"]))
-    except FileNotFoundError:
+    except FileNotFoundError , json.JSONDecodeError :
         pass
 
 
 def note_add(title, content):
+    title = title.strip()
+    content = content.strip()
+
+    if title == "":
+        return "Title cannot be empty"
+    if content == "":
+        return "Content cannot be empty"
+    if find_note(title) is not None:
+        return "Title already exists"
+
     notes.append(Note(title, content))
     update_notes()
+    return None            # None means success
 
 
 def find_note(title):           # returns the card, or None if not found 
@@ -105,20 +116,10 @@ while True:
     if choice == "1":
         title = input("Enter note title: ")
         content = input("Enter note content: ")
-        title = title.strip()
-        content=content.strip()
-        if title=="" :
-            print("Enter proper title and then add again")
-            continue
-        if content=="" :
-            print("Enter proper content and then add again")
-            continue
-
-        if find_note(title) is not None:
-            print("Title already exists")
-
+        error = note_add(title, content)
+        if error:
+            print(error)
         else:
-            note_add(title, content)
             print("Note added")
 
     elif choice == "2":
