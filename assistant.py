@@ -77,6 +77,9 @@ def search_notes(word):
         print("No such Notes")
         return found
 
+    else:
+        return found
+
 
 
 def show_full_notes():

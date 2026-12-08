@@ -33,9 +33,10 @@ def test_find_note_which_is_not_present(tmp_path, monkeypatch):
 def test_find_note_which_is_present(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     assistant.notes = []
+    assistant.note_add("Git", "text")
     result=assistant.search_notes("GiT")
     print(result)
-    assert result is False
+    assert result is True
 
 
 
