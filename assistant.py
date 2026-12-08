@@ -50,6 +50,21 @@ def find_note(title):           # returns the card, or None if not found
             return note
     return None
 
+def search_notes(word):
+    found=False
+    if word.strip() == "":
+        print("Enter a word"); return
+    
+    for note in notes:
+        word=word.lower()
+        if word in note.title.lower() or word in note.content.lower():
+            note.show()
+            found = True
+
+    if not found:
+        print("No such Notes")
+
+
 
 def show_full_notes():
     for number, note in enumerate(notes, start=1):
@@ -83,6 +98,7 @@ while True:
     print("4. Delete note")
     print("5. Show all notes")
     print("6. Exit")
+    print("7. To search notes with any words similar to your notes")
 
     choice = input("Enter your choice: ")
 
@@ -118,6 +134,10 @@ while True:
     elif choice == "6":
         print("Bye!")
         break
+
+    elif choice == "7":
+        word = input("Enter word to search: ")
+        search_notes(word)
 
     else:
         print("Invalid choice")
