@@ -1,8 +1,12 @@
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Local data / environment files
 notes.json
-not_class.py
-pyproject.toml
-.venv
-src
-__pycache__
-.pytest_cache
-uv.lock
+.env
