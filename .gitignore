@@ -1,2 +1,8 @@
 notes.json
 not_class.py
+pyproject.toml
+.venv
+src
+__pycache__
+.pytest_cache
+uv.lock

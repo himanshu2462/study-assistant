@@ -94,7 +94,7 @@ def delete_note(title):
     found = False
     temp = []
     for note in notes:
-        if note.title != title:
+        if note.title.lower() != title.lower():
             temp.append(note)
         else:
             found = True
@@ -102,6 +102,11 @@ def delete_note(title):
     if not found:
         print("No such note")
     update_notes()
+
+def search(word):
+    word = word.lower()
+    return [n for n in notes
+            if word in n.title.lower() or word in n.content.lower()]
 
 
 
