@@ -8,27 +8,13 @@ assistant.load_notes()
 def note_to_dict(note):
     return {"title": note.title, "content": note.content, "studied": note.studied}
 
-@app.get("/notes")
-def get_notes():
-    return [note_to_dict(n) for n in assistant.notes]
+@app.get("/notes/{title}")
+def get_note(title:str):
+    note=assistant.find_note(title)
+    if note is None:
+        raise HTTPException(status_code=404, detail="Note not found")
 
-# @app.get("/notes/{title}")
-# def get_note(title:str):
-#     note=assistant.find_note(title)
-#     if note is None:
-#         raise HTTPException(status_code=404, detail="Note not found")
-
-#     return note_to_dict(note)
-
-# @app.get("/notess")
-# def search(title:str):
-#     note=assistant.find_note(title)
-#     if note is None:
-#         raise HTTPException(status_code=404, detail="Note not found")
-
-#     return note_to_dict(note)
-
-
+    return note_to_dict(note)
 
 #-> /notes gives word = "", so you get all notes.
 #-> /notes?word=git gives word = "git", so you get only matches.

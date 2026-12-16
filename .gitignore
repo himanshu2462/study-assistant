@@ -10,3 +10,6 @@ venv/
 # Local data / environment files
 notes.json
 .env
+notes.db
+test_notes.db
+
